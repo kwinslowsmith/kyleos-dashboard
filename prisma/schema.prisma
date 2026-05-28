@@ -1,0 +1,54 @@
+// This is a Prisma schema file.
+// Learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================================================
+// PLACEHOLDER SCHEMA
+// ============================================================================
+// This will be replaced with Atlas's complete schema design (May 28).
+// These are placeholder models to show the structure.
+// Real implementation will include:
+// - User (Kyle)
+// - People (52-person directory)
+// - Agents (27-agent directory)
+// - Teams (hierarchical, max 4 levels)
+// - Projects (multi-team tagging)
+// - Tasks (simple task tracking)
+// - Observations (notes with tags, rubrics)
+// - Standards (curriculum standards mapping)
+// 
+// Waiting for: atlas/schema-and-api-specs.md
+// ============================================================================
+
+model User {
+  id        String   @id @default(cuid())
+  name      String
+  email     String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// Placeholder for People model
+model Person {
+  id        String   @id @default(cuid())
+  name      String
+  email     String?  @unique
+  role      String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// ============================================================================
+// NOTE: Full schema will be populated once Atlas delivers schema design.
+// Current setup allows:
+// - npm run prisma:generate (generates Prisma Client)
+// - npm run prisma:migrate (creates migrations once schema is finalized)
+// ============================================================================
